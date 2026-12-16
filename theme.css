@@ -317,7 +317,7 @@ body {
 .markdown-rendered table { font-variant-numeric: tabular-nums; border-collapse: collapse; }
 .markdown-rendered table :is(th,td) { border-color: var(--ed-border); padding: 7px 11px; }
 .markdown-rendered table th { background: var(--ed-callout); }
-.markdown-rendered table tbody tr:nth-child(even) { background: var(--background-primary-alt); }
+/* Obsidian applies --table-row-alt-background to odd rows. */
 .markdown-rendered pre { border: 1px solid var(--ed-border); border-radius: 8px; }
 .markdown-rendered img { max-width: 100%; border-radius: 5px; }
 .metadata-container { --metadata-border-width: 0; font-size: .87em; }
