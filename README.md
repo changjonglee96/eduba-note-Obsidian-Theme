@@ -2,7 +2,9 @@
 
 Eduba Note is an Obsidian theme designed for creating and sharing handouts. Warm paper tones and clear heading levels make outlines easy to follow. Print styles carry the layout over to paper and PDF.
 
-**We recommend installing both the Eduba Note theme and the Eduba Note Essential plugin.** The theme handles page layout and typography. The plugin adds headers and heading numbers. [Download and install the Eduba Note Essential plugin](https://github.com/changjonglee96/eduba-note-essential#installation).
+Eduba Note works on its own. **We recommend installing both the Eduba Note theme and the Eduba Note Essential plugin.** The theme handles page layout and typography. The plugin adds headers and heading numbers. [Download and install the Eduba Note Essential plugin](https://github.com/changjonglee96/eduba-note-essential#installation).
+
+![Eduba Note with the Essential plugin, showing a research handout in Obsidian](screenshots/eduba-note-wide.png)
 
 ## Sermon outline
 
@@ -36,7 +38,9 @@ Obsidian 1.5.0 이상
 
 Eduba Note는 강목(Hand-out)을 만들고 나누기 위해 제작한 Obsidian 테마입니다. 따뜻한 종이색과 단계별 제목 서식으로 강목의 흐름을 읽기 쉽게 하고, 인쇄하거나 PDF로 내보낼 때도 지면에 맞게 서식을 적용합니다.
 
-**Eduba Note 테마와 Eduba Note Essential 플러그인을 함께 설치하는 것을 권장합니다.** 테마는 지면 구성과 글자 서식을 담당하고, 플러그인은 문서 상단 정보와 제목 번호를 추가합니다. [Eduba Note Essential 플러그인 다운로드 및 설치 방법](https://github.com/changjonglee96/eduba-note-essential#한국어).
+Eduba Note는 단독으로 사용할 수 있습니다. **Eduba Note 테마와 Eduba Note Essential 플러그인을 함께 설치하는 것을 권장합니다.** 테마는 지면 구성과 글자 서식을 담당하고, 플러그인은 문서 상단 정보와 제목 번호를 추가합니다. [Eduba Note Essential 플러그인 다운로드 및 설치 방법](https://github.com/changjonglee96/eduba-note-essential#한국어).
+
+![Eduba Note 테마와 Essential 플러그인을 함께 적용한 연구 강목](screenshots/eduba-note-wide.png)
 
 ### 설교 강목
 
