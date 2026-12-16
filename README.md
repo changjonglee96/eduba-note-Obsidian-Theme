@@ -4,22 +4,21 @@ Eduba Note is an Obsidian theme designed for creating and sharing handouts. Warm
 
 **We recommend installing both the Eduba Note theme and the Eduba Note Essential plugin.** The theme handles page layout and typography. The plugin adds headers and heading numbers. [Download and install the Eduba Note Essential plugin](https://github.com/changjonglee96/eduba-note-essential#installation).
 
-## Preview
+## Sermon outline
 
-| Sermon outline | Research handout |
-| --- | --- |
-| ![Sermon outline](screenshots/eduba-sermon-en.png) | ![Research handout](screenshots/eduba-research-en.png) |
+![Sermon outline](screenshots/eduba-sermon-en.png)
 
-<details>
-<summary>File explorer and research note</summary>
+## Research handout
+
+![Research handout](screenshots/eduba-research-en.png)
+
+## File explorer and research note
 
 ![File explorer and research note](screenshots/eduba-explorer.png)
 
-</details>
-
 ## Installation
 
-[Download Eduba Note v3.0.0 (ZIP)](https://github.com/changjonglee96/eduba-note/releases/download/3.0.0/eduba-note-3.0.0.zip)
+[Download Eduba Note v3.0.0 (ZIP)](https://github.com/changjonglee96/eduba-note-Obsidian-Theme/releases/download/3.0.0/eduba-note-3.0.0.zip)
 
 1. Close Obsidian and extract the ZIP. In your vault, open the hidden `.obsidian` folder.
 2. Place the extracted folder at `.obsidian/themes/Eduba Note/`. Create missing parent folders if needed. Check that `manifest.json`, `theme.css` are directly inside it.
@@ -39,22 +38,21 @@ Eduba Note는 강목(Hand-out)을 만들고 나누기 위해 제작한 Obsidian 
 
 **Eduba Note 테마와 Eduba Note Essential 플러그인을 함께 설치하는 것을 권장합니다.** 테마는 지면 구성과 글자 서식을 담당하고, 플러그인은 문서 상단 정보와 제목 번호를 추가합니다. [Eduba Note Essential 플러그인 다운로드 및 설치 방법](https://github.com/changjonglee96/eduba-note-essential#한국어).
 
-### 미리보기
+### 설교 강목
 
-| 설교 강목 | 연구 강목 |
-| --- | --- |
-| ![설교 강목](screenshots/eduba-sermon-ko.png) | ![연구 강목](screenshots/eduba-research-ko.png) |
+![설교 강목](screenshots/eduba-sermon-ko.png)
 
-<details>
-<summary>파일 탐색기와 연구 노트</summary>
+### 연구 강목
+
+![연구 강목](screenshots/eduba-research-ko.png)
+
+### 파일 탐색기와 연구 노트
 
 ![파일 탐색기와 연구 노트](screenshots/eduba-explorer.png)
 
-</details>
-
 ### 설치 방법
 
-[Eduba Note v3.0.0 다운로드(ZIP)](https://github.com/changjonglee96/eduba-note/releases/download/3.0.0/eduba-note-3.0.0.zip)
+[Eduba Note v3.0.0 다운로드(ZIP)](https://github.com/changjonglee96/eduba-note-Obsidian-Theme/releases/download/3.0.0/eduba-note-3.0.0.zip)
 
 1. Obsidian을 종료하고 ZIP 파일의 압축을 풉니다. 보관함에서 숨김 폴더인 `.obsidian`을 엽니다.
 2. 압축을 푼 폴더를 `.obsidian/themes/Eduba Note/` 경로에 놓습니다. 상위 폴더가 없으면 새로 만듭니다. 이 폴더 바로 아래에 `manifest.json`, `theme.css` 파일이 있는지 확인합니다.
