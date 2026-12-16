@@ -2,7 +2,7 @@
 
 [한국어](#한국어) · Obsidian 1.5.0+
 
-Eduba Note is an Obsidian theme designed for creating and sharing handouts (강목). Warm paper tones and clear heading levels make outlines easy to follow. Print styles carry the layout over to paper and PDF.
+Eduba Note is an Obsidian theme designed for creating and sharing handouts. Warm paper tones and clear heading levels make outlines easy to follow. Print styles carry the layout over to paper and PDF.
 
 **We recommend installing both the Eduba Note theme and the Eduba Note Essential plugin.** The theme handles page layout and typography. The plugin adds headers and heading numbers. [Download and install the Eduba Note Essential plugin](https://github.com/changjonglee96/eduba-note-essential#installation).
 
