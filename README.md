@@ -73,3 +73,8 @@ Eduba Note는 단독으로 사용할 수 있습니다. **Eduba Note 테마와 Ed
 3. Obsidian을 다시 실행합니다. **설정 → 테마 및 스타일(Appearance) → 테마**에서 **Eduba Note**를 선택합니다. 노트를 열고 **PDF로 내보내기**로 페이지가 나뉘는 위치를 확인한 뒤 공유하세요.
 
 [GNU GPL v3.0](https://github.com/changjonglee96/eduba-note-Obsidian-Theme/blob/main/LICENSE) 라이선스를 적용합니다.
+
+## 자매 프로그램 · Related projects
+
+- [Eduba Ebook Reader](https://github.com/changjonglee96/eduba-ebook-reader) — A macOS reader for EPUB, PDF, MOBI, Markdown and plain text · macOS 전자책 리더
+- [Eduba Scriptorium](https://github.com/changjonglee96/Eduba-Scriptorium) — Bible and Ancient Near Eastern studies research tool · 성서와 고대 근동 연구 도구
