@@ -24,6 +24,19 @@ settings:
     max: 3.5
     step: 0.1
     format: em
+  - id: ed-text-direction
+    title: Text direction / 글 방향
+    description: LTR keeps mixed-language notes left to right. Auto follows Obsidian. / 혼합 언어 문서는 LTR, 기본 자동 감지는 Auto를 선택하세요.
+    type: class-select
+    allowEmpty: false
+    default: ed-dir-ltr
+    options:
+      - label: LTR · 왼쪽에서 오른쪽
+        value: ed-dir-ltr
+      - label: Auto · 자동
+        value: ed-dir-auto
+      - label: RTL · 오른쪽에서 왼쪽
+        value: ed-dir-rtl
   - id: ed-hover
     title: Edge hover / 사이드바 자동 열기
     type: heading
@@ -50,11 +63,11 @@ settings:
     step: 10
     format: px
 */
-/* Eduba Note 3.0.0 by Cj Lee — standalone Obsidian theme. No plugins or remote fonts. */
+/* Eduba Note 3.0.2 by Cj Lee — standalone Obsidian theme. No plugins or remote fonts. */
 body {
   --ed-note-theme: 1;
   --font-interface-theme: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-text-theme: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Inter", "Charis SIL", "SBL Hebrew", "Ezra SIL", "Noto Sans Hebrew", "Arial Hebrew", "Segoe UI", sans-serif;
+  --font-text-theme: "Inter", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Charis SIL", "SBL Hebrew", "Ezra SIL", "Noto Sans Hebrew", "Arial Hebrew", "Segoe UI", sans-serif;
   --font-monospace-theme: "SFMono-Regular", Consolas, "DejaVu Sans Mono", monospace;
   --font-text-size: 16px;
   --line-height-normal: 1.65;
@@ -798,3 +811,36 @@ body { --eduba-note-theme: 1; }
     @media (prefers-reduced-motion: reduce) { --ed-motion: 0ms; }
   }
 }
+
+/* Eduba Note – paragraph direction. Auto leaves native dir attributes intact.
+   Keep Unicode runs in logical order and preserve the existing cell alignment. */
+body:not(.ed-dir-auto) {
+  --ed-note-direction: ltr;
+}
+body.ed-dir-rtl {
+  --ed-note-direction: rtl;
+}
+body:not(.ed-dir-auto) .ed-heading-number { direction: ltr; unicode-bidi: isolate; }
+body:not(.ed-dir-auto) :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered, .print)
+  :is(.inline-title, .cm-content, .cm-line:not(.HyperMD-codeblock), h1, h2, h3, h4, h5, h6,
+      p, blockquote, .callout, .callout-title, .callout-title-inner, .callout-content,
+      ul, ol, li, div[dir]:has(> table), .table-wrapper, .cm-table-widget, table, th, td):not(:where(
+      .ed-hebrew-block, .ed-hebrew-block *, [dir="rtl"]:not(.cm-line,table,th,td,.table-wrapper,:has(> table)),
+      .markdown-rendered [dir="rtl"]:not(table,th,td,.table-wrapper,:has(> table)) *, pre *, .metadata-container *)) {
+  direction: var(--ed-note-direction) !important;
+  unicode-bidi: isolate;
+  text-align: start;
+}
+
+body:not(.ed-dir-auto) :is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(th, td) :is(p, .cm-line) {
+  text-align: center;
+}
+
+/* RTL Support assigns a fixed dir to editor lines. In Auto, let the first
+   strong character of each such paragraph determine its visual order. */
+body.ed-dir-auto :is(.is-ltr,.is-rtl) :is(.cm-line:not(.HyperMD-codeblock), p, li, .callout-title-inner) {
+  unicode-bidi: plaintext !important;
+  text-align: start;
+}
+body.ed-dir-auto :is(.is-ltr,.is-rtl) :is([dir="auto"], div[dir]:has(> table)):dir(rtl) { direction: rtl !important; }
+body.ed-dir-auto :is(.is-ltr,.is-rtl) :is([dir="auto"], div[dir]:has(> table)):dir(ltr) { direction: ltr !important; }
