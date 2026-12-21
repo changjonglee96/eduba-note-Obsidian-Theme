@@ -34,7 +34,7 @@ To change direction, open **Style Settings → Eduba Note → Layout → Text di
 
 ## Manual installation
 
-[Download Eduba Note v3.0.2 (ZIP)](https://github.com/changjonglee96/eduba-note-Obsidian-Theme/releases/download/3.0.2/eduba-note-3.0.2.zip)
+[Download Eduba Note v3.0.3 (ZIP)](https://github.com/changjonglee96/eduba-note-Obsidian-Theme/releases/download/3.0.3/eduba-note-3.0.3.zip)
 
 1. Close Obsidian and extract the ZIP. In your vault, open the hidden `.obsidian` folder.
 2. Place the extracted folder at `.obsidian/themes/Eduba Note/`. Create missing parent folders if needed. Check that `manifest.json`, `theme.css` are directly inside it.
@@ -78,7 +78,7 @@ Eduba Note는 단독으로 사용할 수 있습니다. **Eduba Note 테마와 Ed
 
 ### 수동 설치
 
-[Eduba Note v3.0.2 다운로드(ZIP)](https://github.com/changjonglee96/eduba-note-Obsidian-Theme/releases/download/3.0.2/eduba-note-3.0.2.zip)
+[Eduba Note v3.0.3 다운로드(ZIP)](https://github.com/changjonglee96/eduba-note-Obsidian-Theme/releases/download/3.0.3/eduba-note-3.0.3.zip)
 
 1. Obsidian을 종료하고 ZIP 파일의 압축을 풉니다. 보관함에서 숨김 폴더인 `.obsidian`을 엽니다.
 2. 압축을 푼 폴더를 `.obsidian/themes/Eduba Note/` 경로에 놓습니다. 상위 폴더가 없으면 새로 만듭니다. 이 폴더 바로 아래에 `manifest.json`, `theme.css` 파일이 있는지 확인합니다.

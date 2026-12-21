@@ -63,7 +63,7 @@ settings:
     step: 10
     format: px
 */
-/* Eduba Note 3.0.2 by Cj Lee — standalone Obsidian theme. No plugins or remote fonts. */
+/* Eduba Note 3.0.3 by Cj Lee — standalone Obsidian theme. No plugins or remote fonts. */
 body {
   --ed-note-theme: 1;
   --font-interface-theme: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -207,6 +207,7 @@ body {
   --tag-background: var(--ed-tag);
   --table-border-color: var(--ed-border);
   --table-header-background: var(--ed-callout);
+  --table-header-background-hover: var(--table-header-background);
   --table-row-alt-background: var(--background-primary-alt);
   --checkbox-color: var(--ed-orange);
   --checkbox-border-color: var(--ed-muted);
@@ -844,3 +845,16 @@ body.ed-dir-auto :is(.is-ltr,.is-rtl) :is(.cm-line:not(.HyperMD-codeblock), p, l
 }
 body.ed-dir-auto :is(.is-ltr,.is-rtl) :is([dir="auto"], div[dir]:has(> table)):dir(rtl) { direction: rtl !important; }
 body.ed-dir-auto :is(.is-ltr,.is-rtl) :is([dir="auto"], div[dir]:has(> table)):dir(ltr) { direction: ltr !important; }
+
+/* Highlight only the hovered body row, regardless of parity. */
+@media screen and (hover: hover) {
+  :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) table > tbody > tr:hover {
+    --table-row-alt-background-hover: #fff;
+    background-color: #fff;
+  }
+  .theme-dark :is(.markdown-rendered, .cm-html-embed, .cm-table-widget) table > tbody > tr:hover {
+    --text-normal: #20201f;
+    --table-text-color: #20201f;
+    color: var(--text-normal);
+  }
+}
