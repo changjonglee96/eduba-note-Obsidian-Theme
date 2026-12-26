@@ -3,12 +3,43 @@ name: Eduba Note
 id: eduba-academic
 settings:
   - id: ed-layout
-    title: Layout / 문서 레이아웃
+    title: Layout
+    title.ko: 문서 레이아웃
     type: heading
     level: 1
+  - id: ed-quote-style
+    title: Blockquote style
+    title.ko: 인용구 스타일
+    type: class-select
+    allowEmpty: false
+    default: ed-quote-outline
+    options:
+      - label: Soft background
+        value: ed-quote-soft
+      - label: Rounded outline
+        value: ed-quote-outline
+  - id: ed-quote-color
+    title: Blockquote color
+    title.ko: 인용구 배경색
+    type: class-select
+    allowEmpty: false
+    default: ed-quote-beige
+    options:
+      - label: Warm beige
+        value: ed-quote-beige
+      - label: Mist blue
+        value: ed-quote-blue
+      - label: Pale sage
+        value: ed-quote-sage
+      - label: Light lavender
+        value: ed-quote-lavender
+      - label: Pale rose
+        value: ed-quote-rose
   - id: ed-content-width
-    title: Content width / 본문 최대 폭
+    title: Content width
+    title.ko: 본문 최대 폭
     description: Applies with Readable line length enabled.
+    description.ko: 읽기 쉬운 줄 길이를 켰을 때 적용됩니다.
     type: variable-number-slider
     default: 820
     min: 400
@@ -16,8 +47,10 @@ settings:
     step: 20
     format: px
   - id: ed-list-indent
-    title: List indentation / 목록 들여쓰기
+    title: List indentation
+    title.ko: 목록 들여쓰기
     description: Adjust bullet and numbered list indentation in Reading View and the editor.
+    description.ko: 읽기 및 편집 모드에서 목록 들여쓰기를 조절합니다.
     type: variable-number-slider
     default: 1.5
     min: 1
@@ -25,29 +58,35 @@ settings:
     step: 0.1
     format: em
   - id: ed-text-direction
-    title: Text direction / 글 방향
-    description: LTR keeps mixed-language notes left to right. Auto follows Obsidian. / 혼합 언어 문서는 LTR, 기본 자동 감지는 Auto를 선택하세요.
+    title: Text direction
+    title.ko: 글 방향
+    description: LTR keeps mixed-language notes left to right. Auto follows Obsidian.
+    description.ko: 혼합 언어 문서는 LTR, 기본 자동 감지는 Auto를 선택하세요.
     type: class-select
     allowEmpty: false
     default: ed-dir-ltr
     options:
-      - label: LTR · 왼쪽에서 오른쪽
+      - label: LTR
         value: ed-dir-ltr
-      - label: Auto · 자동
+      - label: Auto
         value: ed-dir-auto
-      - label: RTL · 오른쪽에서 왼쪽
+      - label: RTL
         value: ed-dir-rtl
   - id: ed-hover
-    title: Edge hover / 사이드바 자동 열기
+    title: Edge hover
+    title.ko: 사이드바 자동 열기
     type: heading
     level: 1
   - id: ed-edge-hover
-    title: Enable edge hover / 가장자리 호버 사용
-    description: 데스크톱 전용. 접힌 사이드바에서 마지막으로 선택한 탭을 표시합니다.
+    title: Enable edge hover
+    title.ko: 가장자리 호버 사용
+    description: Desktop only. Shows the last selected tab in the collapsed sidebar.
+    description.ko: 데스크톱 전용. 접힌 사이드바에서 마지막으로 선택한 탭을 표시합니다.
     type: class-toggle
     default: false
   - id: ed-hover-distance
-    title: Hover distance / 가장자리 감지 거리
+    title: Hover distance
+    title.ko: 가장자리 감지 거리
     type: variable-number-slider
     default: 24
     min: 4
@@ -55,7 +94,8 @@ settings:
     step: 4
     format: px
   - id: ed-hover-width
-    title: Overlay width / 파일 탐색기 및 목차 폭
+    title: Overlay width
+    title.ko: 파일 탐색기 및 목차 폭
     type: variable-number-slider
     default: 320
     min: 180
@@ -63,7 +103,7 @@ settings:
     step: 10
     format: px
 */
-/* Eduba Note 3.0.3 by Cj Lee — standalone Obsidian theme. No plugins or remote fonts. */
+/* Eduba Note 3.0.4 by Cj Lee — standalone Obsidian theme. No plugins or remote fonts. */
 body {
   --ed-note-theme: 1;
   --font-interface-theme: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -858,3 +898,47 @@ body.ed-dir-auto :is(.is-ltr,.is-rtl) :is([dir="auto"], div[dir]:has(> table)):d
     color: var(--text-normal);
   }
 }
+
+/* Bold text keeps the heading's color. */
+.markdown-rendered :is(h1,h2,h3,h4,h5,h6) :is(strong,b) { color: inherit; }
+.markdown-source-view.mod-cm6 .cm-header-1.cm-strong { color: var(--h1-color); }
+.markdown-source-view.mod-cm6 .cm-header-2.cm-strong { color: var(--h2-color); }
+.markdown-source-view.mod-cm6 .cm-header-3.cm-strong { color: var(--h3-color); }
+.markdown-source-view.mod-cm6 .cm-header-4.cm-strong { color: var(--h4-color); }
+.markdown-source-view.mod-cm6 .cm-header-5.cm-strong { color: var(--h5-color); }
+.markdown-source-view.mod-cm6 .cm-header-6.cm-strong { color: var(--h6-color); }
+
+/* Match the hanging indent to the quote marker in Live Preview. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1:not(.HyperMD-list-line):has(> .cm-formatting-quote-1:first-child) {
+  --ed-quote-marker-width: 1.1em;
+  padding-inline-start: var(--ed-quote-marker-width) !important;
+  text-indent: calc(-1 * var(--ed-quote-marker-width)) !important;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote-1:not(.HyperMD-list-line) > .cm-formatting-quote-1:first-child {
+  display: inline-block;
+  width: var(--ed-quote-marker-width);
+  text-indent: 0;
+}
+
+body.ed-quote-soft .markdown-rendered blockquote,
+body.ed-quote-soft .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote {
+  background: var(--ed-quote-bg, #f8f6f1);
+  border-color: transparent;
+}
+body.ed-quote-soft .markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote::before {
+  display: none;
+}
+
+body:not(.ed-quote-soft) .setting-item[data-id="ed-quote-color"] {
+  display: none;
+}
+body.theme-light { --ed-quote-bg: #f8f6f1; }
+body.theme-dark { --ed-quote-bg: #2f2b26; }
+body.theme-light.ed-quote-blue { --ed-quote-bg: #eef4f8; }
+body.theme-dark.ed-quote-blue { --ed-quote-bg: #25313b; }
+body.theme-light.ed-quote-sage { --ed-quote-bg: #eff4ee; }
+body.theme-dark.ed-quote-sage { --ed-quote-bg: #29352e; }
+body.theme-light.ed-quote-lavender { --ed-quote-bg: #f4f1f8; }
+body.theme-dark.ed-quote-lavender { --ed-quote-bg: #332e3c; }
+body.theme-light.ed-quote-rose { --ed-quote-bg: #f9eff1; }
+body.theme-dark.ed-quote-rose { --ed-quote-bg: #392b30; }
