@@ -103,7 +103,7 @@ settings:
     step: 10
     format: px
 */
-/* Eduba Note 3.0.5 by Cj Lee — standalone Obsidian theme. No plugins or remote fonts. */
+/* Eduba Note 3.0.6 by Cj Lee — standalone Obsidian theme. No plugins or remote fonts. */
 body {
   --ed-note-theme: 1;
   --font-interface-theme: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -444,7 +444,7 @@ body.is-mobile { --file-margins: 20px 18px; }
   body.is-mobile { --ed-effective-margin: 18px; }
   .markdown-preview-view.markdown-rendered { padding-inline: var(--ed-effective-margin) !important; }
   .markdown-preview-view > .markdown-preview-sizer { box-sizing: border-box; padding-inline: 0 !important; }
-  .markdown-source-view.mod-cm6 .cm-scroller { padding-inline: var(--ed-effective-margin) !important; }
+  .markdown-source-view.mod-cm6 .cm-scroller:not(.cm-table-widget *) { padding-inline: var(--ed-effective-margin) !important; }
   .markdown-source-view.mod-cm6 .cm-sizer { padding-inline: 0 !important; }
   .markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
   .markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer { max-width: var(--ed-content-width, 820px) !important; }
@@ -511,6 +511,7 @@ body { --eduba-note-theme: 1; }
 .markdown-rendered table :is(th,td),
 .markdown-source-view.mod-cm6 .cm-table-widget table :is(th,td),
 .markdown-source-view.mod-cm6 .table-wrapper table :is(th,td) { text-align: center !important; }
+.markdown-source-view.mod-cm6 .cm-table-widget table :is(td,th) .cm-line { text-align: center !important; }
 
 /* PDF heading badges: consistent optical alignment for computed plugin labels. */
 @media print {
@@ -839,7 +840,9 @@ body { --eduba-note-theme: 1; }
     &::after {
       content: "";
       position: absolute;
-      inset-block: 0;
+      /* Leave the navigation and settings controls accessible. */
+      inset-block: min(2 * var(--header-height,40px), 23vh)
+                   min(2.5 * var(--header-height,40px), 23vh);
       left: 100%;
       width: min(var(--ed-hover-distance,24px),15vw);
       visibility: visible;
@@ -850,10 +853,11 @@ body { --eduba-note-theme: 1; }
     &:hover, &:has(:focus-visible), &:has([contenteditable="true"]:focus) {
       visibility: visible;
       translate: var(--ed-shift) 0;
-      transition-delay: 0s;
+      transition-delay: 140ms;
       box-shadow: 0 8px 28px rgb(35 25 12 / 16%);
     }
-    &:hover::after { width: 0; transition: width 0s linear var(--ed-motion); }
+    &:has(:focus-visible), &:has([contenteditable="true"]:focus) { transition-delay: 0s; }
+    &:hover::after { width: 0; transition: width 0s linear calc(140ms + var(--ed-motion)); }
     & > .workspace-leaf-resize-handle { display: none !important; }
     & .workspace-tabs { visibility: inherit !important; min-width: 0 !important; }
     @media (prefers-reduced-motion: reduce) { --ed-motion: 0ms; }
